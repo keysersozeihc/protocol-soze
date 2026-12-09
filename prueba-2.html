@@ -24,7 +24,23 @@
         <figcaption><strong id="evidence-label"></strong><span>CONFIDENCIAL</span></figcaption>
       </figure>
       <div class="dossier">
-        <section class="screen current" id="intro" aria-labelledby="intro-title">
+        <section class="screen current" id="entry" aria-labelledby="entry-heading">
+          <h1 id="entry-heading" tabindex="-1">Confirmación de acceso</h1>
+          <form id="entry-form" class="entry-form" aria-describedby="entry-feedback">
+            <fieldset>
+              <legend>Ingresa las tres películas de la prueba I en cualquier orden.</legend>
++              <label for="entry-title-1">Película 1</label>
+              <input id="entry-title-1" type="text" autocomplete="off" spellcheck="false" required>
+              <label for="entry-title-2">Película 2</label>
+              <input id="entry-title-2" type="text" autocomplete="off" spellcheck="false" required>
+              <label for="entry-title-3">Película 3</label>
+              <input id="entry-title-3" type="text" autocomplete="off" spellcheck="false" required>
+            </fieldset>
+            <p class="feedback error" id="entry-feedback" role="status"></p>
+            <button type="submit">Confirmar acceso</button>
+          </form>
+        </section>
+        <section class="screen" id="intro" hidden aria-labelledby="intro-title">
           <p class="eyebrow">COMUNICACIÓN CONFIDENCIAL · CANDIDATO 001</p>
           <h1 id="intro-title" tabindex="-1">Reclutamiento</h1>
           <p class="subtitle">PRUEBA II — EVIDENCIA VISUAL</p>
@@ -88,7 +104,7 @@
         </section>
       </div>
     </main>
-    <footer class="footer"><span>EVIDENCIA VISUAL</span><span id="step">01 / 06</span></footer>
+    <footer class="footer"><span>EVIDENCIA VISUAL</span><span id="step" hidden>01 / 06</span></footer>
   </div>
 </body>
 </html>

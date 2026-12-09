@@ -189,9 +189,73 @@ input[aria-invalid="true"] { border-color: var(--red); }
 .trial-progress { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; color: var(--muted); font-size: .84rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.15rem; }
 #intro .trial-progress { margin-bottom: 1.15rem; }
+.entry-form fieldset { min-width: 0; margin: 0; padding: .8rem; border: 1px solid var(--line); }
+.entry-form legend { padding: 0 .4rem; color: var(--muted); }
+.entry-form input + label { margin-top: .75rem; }
+.entry-form .feedback { min-height: 0; }
 .connection { color: var(--muted); font-size: .78rem; line-height: 1.5; margin: 1.5rem 0 0; }
 progress { accent-color: #ba6b5f; width: 6rem; }
 .footer { min-height: 3.3rem; color: var(--muted); font-size: .73rem; letter-spacing: .13em; }
+
+.cipher-terminal {
+  align-self: center;
+  min-width: 0;
+  margin: clamp(.9rem, 2.4vw, 2.3rem);
+  padding: clamp(.95rem, 2.2vw, 1.8rem);
+  border: 1px solid #6c6755;
+  background: #171912;
+  box-shadow: 0 .6rem 1.8rem #0008, inset 0 0 0 4px #0004;
+}
+.cipher-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem; font-size: .8rem; }
+#cipher-status { color: var(--red); }
+.cipher-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(.55rem, 1.2vw, 1rem);
+  padding: 1rem .75rem;
+  margin: .9rem 0 .65rem;
+  border: 1px solid #494b3b;
+  background: repeating-linear-gradient(0deg, #10120d 0 9px, #1e2319 10px 11px);
+  font-size: clamp(1.6rem, 3vw, 2.8rem);
+}
+.cipher-symbols span { display: inline-block; animation: reveal .42s ease var(--delay) both; }
+.cipher-count, .cipher-complete { margin: .7rem 0 0; color: var(--muted); font-size: .88rem; line-height: 1.4; }
+.cipher-complete { color: #d2dba9; animation: reveal .55s ease both; }
+.cipher-terminal:is([data-state="decoded"], [data-state="complete"]) #cipher-status { color: #d2dba9; animation: reveal .55s ease both; }
+.cipher-terminal[data-state="retry"] { animation: cipher-retry .45s ease; }
+.cipher-terminal[data-state="decoded"] { animation: cipher-decode .65s ease; }
+.cipher-terminal[data-state="complete"] { border-color: #a9b482; animation: cipher-decode 1s ease; }
+@keyframes cipher-retry { 35% { box-shadow: inset 0 0 1.4rem #8f413f85; } }
+@keyframes cipher-decode {
+  25% { box-shadow: inset 0 0 2rem #c4d68b65, 0 0 1.4rem #c4d68b50; }
+  55% { box-shadow: inset 0 0 .4rem #c4d68b25; }
+  75% { box-shadow: inset 0 0 1rem #c4d68b40; }
+}
+
+.final-progress { margin-top: 1rem; }
+.assessment { list-style: none; margin: 1.15rem 0; padding: 0; }
+.assessment li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem .9rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.assessment strong { color: #d2dba9; }
+.assessment li, .revelation > * { animation: reveal .45s ease both; }
+.assessment li:nth-child(2), .revelation > :nth-child(2) { animation-delay: .25s; }
+.assessment li:nth-child(3), .revelation > :nth-child(3) { animation-delay: .5s; }
+.assessment li:nth-child(4), .revelation > :nth-child(4) { animation-delay: .75s; }
+.evaluation-warning { margin: 0 0 1rem; color: var(--red); font-size: .85rem; line-height: 1.5; }
+
+.final-transmission { background: #0d0b0a; }
+.final-transmission .stage { display: block; aspect-ratio: auto; min-height: min(38rem, 75svh); background: #0d0b0a; border-color: transparent; box-shadow: none; }
+.final-transmission .dossier { width: min(100%, 54rem); margin: 0 auto; background: transparent; }
+.final-transmission .masthead, .final-transmission .footer { visibility: hidden; }
+#final-letter { animation: final-letter-in 1.5s ease both; }
+@keyframes final-letter-in { from { opacity: 0; } to { opacity: 1; } }
+.revelation { margin: 1.25rem 0; border-top: 1px solid var(--line); padding-top: .5rem; font-size: .85rem; line-height: 1.55; }
+.operation-stamp { margin: .85rem 0 0; font-size: clamp(1rem, 3.5vw, 1.65rem); }
+.connection-ended, .connection-ended .stage { background: #000; }
+.connection-ended .dossier { min-height: 70svh; }
+#connection-ended { text-align: center; animation: final-letter-in 2s ease both; }
+#connection-ended h1 { font-size: clamp(2rem, 5vw, 4.4rem); text-transform: uppercase; }
+#last-line { color: var(--muted); margin: 1.75rem 0; animation: final-letter-in 1.4s ease both; }
 
 @media (max-width: 820px) {
   .shell { width: min(100% - 2rem, 42rem); }
@@ -212,4 +276,6 @@ progress { accent-color: #ba6b5f; width: 6rem; }
 @media (prefers-reduced-motion: reduce) {
   .screen.current { animation: none; }
   button { transition: none; }
+  .cipher-terminal, .cipher-symbols span, #cipher-status, .cipher-complete,
+  .assessment li, .revelation > *, #final-letter, #connection-ended, #last-line { animation: none !important; }
 }

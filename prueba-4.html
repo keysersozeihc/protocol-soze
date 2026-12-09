@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131210">
+  <meta name="description" content="La prueba final de Protocolo Söze. Descifra tres mensajes cinematográficos.">
+  <title>PROTOCOLO SÖZE — Prueba IV: Mensajes cifrados</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="finale.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-trial="IV">
+  <div class="shell">
+    <header class="masthead">
+      <div class="identity"><span class="monogram" aria-hidden="true">S</span><div><strong>PROTOCOLO SÖZE</strong><small>LA PRUEBA DE INICIACIÓN</small></div></div>
+      <span class="security">ACCESO RESTRINGIDO</span>
+    </header>
+    <main class="stage">
+      <aside class="board" aria-hidden="true"><span class="board-label">ARCHIVO CONFIDENCIAL</span></aside>
+      <div class="cipher-terminal" id="cipher-terminal" hidden>
+        <div class="cipher-header"><strong id="cipher-label"></strong><span id="cipher-status" role="status"></span></div>
+        <div class="cipher-symbols" id="cipher-symbols"></div>
+        <p class="cipher-count" id="cipher-count"></p>
+        <p class="cipher-complete" id="cipher-complete" hidden>Todos los archivos de la operación han sido recuperados.</p>
+      </div>
+      <div class="dossier">
+        <section class="screen current" id="entry" aria-labelledby="entry-heading">
+          <h1 id="entry-heading" tabindex="-1">Confirmación de acceso</h1>
+          <form id="entry-form" class="entry-form" aria-describedby="entry-feedback">
+            <fieldset>
+              <legend>Ingresa las tres películas de la prueba III en cualquier orden.</legend>
++              <label for="entry-title-1">Película 1</label>
+              <input id="entry-title-1" type="text" autocomplete="off" spellcheck="false" required>
+              <label for="entry-title-2">Película 2</label>
+              <input id="entry-title-2" type="text" autocomplete="off" spellcheck="false" required>
+              <label for="entry-title-3">Película 3</label>
+              <input id="entry-title-3" type="text" autocomplete="off" spellcheck="false" required>
+            </fieldset>
+            <p class="feedback error" id="entry-feedback" role="status"></p>
+            <button type="submit">Confirmar acceso</button>
+          </form>
+        </section>
+        <section class="screen" id="intro" hidden aria-labelledby="intro-title">
+          <p class="eyebrow">ÚLTIMA COMUNICACIÓN · CANDIDATA 001</p>
+          <h1 id="intro-title" tabindex="-1">Reclutamiento</h1>
+          <p class="subtitle">PRUEBA IV — MENSAJES CIFRADOS</p>
+          <div class="letter">
+            <p>Finalmente, hemos llegado hasta aquí.</p>
+            <p>Has demostrado que sabes deducir, observar y escuchar. Cualidades que, hasta el momento, te han permitido superar nuestras expectativas.</p>
+            <p>Pero ninguna de ellas es suficiente por sí sola.</p>
+            <p>En nuestra organización, la información rara vez se presenta de manera evidente. Los mensajes se ocultan, los significados se disfrazan y las respuestas suelen encontrarse donde nadie piensa buscar.</p>
+            <p>Hoy pondremos a prueba tu capacidad para encontrar sentido en aquello que aparentemente no lo tiene.</p>
+            <p>Esta será nuestra última comunicación.</p>
+            <p>Después de ella, todo dependerá de ti.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <div class="trial-progress"><progress value="3" max="4" aria-label="Pruebas completadas"></progress><span>3 de 4 pruebas completadas · 75 %</span></div>
+          <button type="button" id="accept">Aceptar la última misión</button>
+        </section>
+        <section class="screen" id="mission" hidden aria-labelledby="mission-title">
+          <h1 id="mission-title" tabindex="-1">Unidad de criptoanálisis</h1>
+          <div class="letter">
+            <p>Nuestros agentes han recuperado tres mensajes codificados.</p>
+            <p>Cada mensaje contiene una secuencia de símbolos que representa una historia cinematográfica.</p>
+            <p>Tu misión consiste en interpretar dichos símbolos e identificar la película que se oculta detrás de cada uno de ellos.</p>
+            <p>Cada identificación correcta te permitirá recuperar uno de los últimos tres expedientes de nuestra operación.</p>
+          </div>
+          <button type="button" id="open-cases">Iniciar descifrado</button>
+        </section>
+        <section class="screen" id="case" hidden aria-labelledby="case-title">
+          <p class="eyebrow" id="case-order"></p>
+          <h1 id="case-title" tabindex="-1"></h1>
+          <form id="answer-form">
+            <label for="answer">¿Qué película se oculta detrás de este mensaje?</label>
+            <input id="answer" type="text" autocomplete="off" spellcheck="false" required aria-describedby="feedback">
+            <p class="feedback" id="feedback" role="status"></p>
+            <button type="submit" id="verify">Validar respuesta</button>
+            <button type="button" id="advance" hidden></button>
+          </form>
+        </section>
+        <section class="screen" id="evaluation" hidden aria-labelledby="evaluation-title">
+          <p class="eyebrow">EVALUACIÓN FINAL · CANDIDATA 001</p>
+          <h1 id="evaluation-title" tabindex="-1">Cuarta prueba superada</h1>
+          <ul class="folders" id="recovered"></ul>
+          <div class="actions"><button type="button" id="download-cases">Descargar expedientes (TXT)</button></div>
+          <div class="trial-progress final-progress"><progress value="4" max="4" aria-label="Pruebas completadas"></progress><span>4 de 4 pruebas completadas · 100 %</span></div>
+          <ul class="assessment" aria-label="Resultados de la evaluación">
+            <li>Capacidad de deducción <strong>APROBADA</strong></li>
+            <li>Capacidad de observación <strong>APROBADA</strong></li>
+            <li>Memoria auditiva <strong>APROBADA</strong></li>
+            <li>Interpretación de códigos <strong>APROBADA</strong></li>
+          </ul>
+          <p class="stamp">Evaluación completada</p>
+          <p class="evaluation-warning">SUPERAR LAS CUATRO PRUEBAS NO GARANTIZA TU ADMISIÓN</p>
+          <button type="button" id="open-final-letter">Acceder a la última comunicación</button>
+        </section>
+        <section class="screen" id="final-letter" hidden aria-labelledby="final-letter-title">
+          <h1 id="final-letter-title" tabindex="-1">El verdadero desafío</h1>
+          <button type="button" id="skip-typing">Mostrar carta completa</button>
+          <div class="letter" id="final-letter-text">
+            <p>Felicitaciones, candidata.</p>
+            <p>Has superado las cuatro pruebas. Has demostrado que posees habilidades que podrían resultar muy valiosas para nuestra organización.</p>
+            <p>Pero, como probablemente ya habrás imaginado, identificar aquellas películas nunca fue el verdadero objetivo.</p>
+            <p>Durante estas cuatro pruebas te hemos entregado doce expedientes. Doce fragmentos de información que, por separado, podrían parecer insignificantes.</p>
+            <p>Sin embargo, nada de lo que has recibido ha sido producto del azar. Todo tiene un propósito.</p>
+            <p>Ya tienes en tu poder toda la información que necesitas para reconstruir mi verdadera identidad.</p>
+            <p>No recibirás más pistas. No habrá más instrucciones.</p>
+            <p>A partir de este momento, estás sola.</p>
+            <p>Si realmente eres una candidata digna de nuestra organización, el próximo 18 de diciembre podrás dar a conocer mi verdadera identidad, reclamar tu recompensa y ocupar el lugar que te corresponde dentro de nuestro sindicato del crimen.</p>
+            <p>Hasta entonces, recuerda que las respuestas más evidentes suelen ser las más difíciles de encontrar.</p>
+            <p>Espero que no me decepciones.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <div class="revelation" id="revelation" hidden>
+            <p>FECHA DE REVELACIÓN: <time datetime="2026-12-18">18 DE DICIEMBRE DE 2026</time></p>
+            <p>ESTADO DE LA CANDIDATA: PENDIENTE DE ADMISIÓN</p>
+            <p>IDENTIDAD DE KEYSER SÖZE: CLASIFICADA</p>
+            <p class="stamp operation-stamp">Operación finalizada</p>
+          </div>
+          <button type="button" id="close-connection" hidden>Cerrar conexión</button>
+        </section>
+        <section class="screen" id="connection-ended" hidden aria-labelledby="connection-ended-title">
+          <h1 id="connection-ended-title" tabindex="-1">Conexión terminada</h1>
+          <p id="last-line" role="status" hidden>Y así, sin más, desapareció</p>
+          <button type="button" id="reread-letter" hidden>Volver a la última comunicación</button>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><span>MENSAJES CIFRADOS</span><span id="step" hidden>01 / 07</span></footer>
+  </div>
+</body>
+</html>

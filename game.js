@@ -78,6 +78,30 @@ const recordings = [
   }
 ];
 
+const messages = [
+  {
+    number: '01',
+    titles: ['Matrix', 'The Matrix', 'Matrix 1'],
+    symbols: ['💊', '🔴', '🔵', '🕶️', '💻'],
+    success: 'Código descifrado. Has conseguido distinguir la realidad de la ilusión. Expediente recuperado.',
+    error: 'Quizás aquello que crees estar viendo no sea realmente lo que parece. Inténtalo nuevamente.'
+  },
+  {
+    number: '06',
+    titles: ['Náufrago', 'El náufrago', 'Cast Away'],
+    symbols: ['✈️', '🌊', '🏝️', '🏐'],
+    success: 'Incluso en las circunstancias más adversas, has demostrado que sabes encontrar una salida. Expediente recuperado.',
+    error: 'Pareces haber perdido el rumbo. Examina nuevamente los símbolos y encuentra el camino correcto.'
+  },
+  {
+    number: '09',
+    titles: ['Ratatouille', 'Ratatui'],
+    symbols: ['🐀', '👨‍🍳', '🍲'],
+    success: 'Último mensaje descifrado. Todos los expedientes han sido recuperados.',
+    error: 'El talento consiste en encontrar conexiones donde otros no las ven. Inténtalo nuevamente.'
+  }
+];
+
 const byId = (id) => document.getElementById(id);
 const form = byId('answer-form');
 const answer = byId('answer');
@@ -89,9 +113,10 @@ const evidenceImage = byId('evidence-image');
 const evidenceHint = byId('evidence-hint');
 const board = document.querySelector('.board');
 const trial = document.body.dataset.trial ?? 'I';
-const activeFiles = { I: cases, II: evidence, III: recordings }[trial];
-const kind = { I: 'Expediente', II: 'Evidencia', III: 'Grabación' }[trial];
+const activeFiles = { I: cases, II: evidence, III: recordings, IV: messages }[trial];
+const kind = { I: 'Expediente', II: 'Evidencia', III: 'Grabación', IV: 'Mensaje cifrado' }[trial];
 const player = trial === 'III' ? createRecorder() : null;
+const finale = trial === 'IV' ? createFinale(showScreen) : null;
 let caseIndex = 0;
 let solved = false;
 
@@ -106,6 +131,13 @@ function showScreen(id, step) {
     board.hidden = id === 'case';
     if (id !== 'case') player.stop();
   }
+  if (finale) {
+    const closing = id === 'final-letter' || id === 'connection-ended';
+    finale.terminal.hidden = id !== 'case';
+    board.hidden = closing || id === 'case';
+    document.body.classList.toggle('final-transmission', closing);
+    document.body.classList.toggle('connection-ended', id === 'connection-ended');
+  }
   document.querySelector('.screen.current').classList.remove('current');
   document.querySelectorAll('.screen').forEach((section) => {
     section.hidden = section !== screen;
@@ -113,7 +145,8 @@ function showScreen(id, step) {
   // Restart the transition when the shared case screen displays a new file.
   void screen.offsetWidth;
   screen.classList.add('current');
-  byId('step').textContent = String(step).padStart(2, '0') + ' / 06';
+  byId('step').textContent = String(step).padStart(2, '0') + (finale ? ' / 07' : ' / 06');
+  byId('step').hidden = false;
   screen.querySelector('h1').focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
@@ -125,6 +158,8 @@ function showCase() {
   byId('case-title').textContent = kind + ' ' + file.number;
   if (player) {
     player.load(file);
+  } else if (finale) {
+    finale.load(file, caseIndex, activeFiles.length);
   } else if (trial === 'II') {
     evidenceHint.open = false;
     evidenceImage.src = file.image;
@@ -152,6 +187,22 @@ function normalizeTitle(title) {
   return title.normalize('NFD').toLowerCase().replace(/[\p{M}\p{P}\s]/gu, '');
 }
 
+const entryForm = byId('entry-form');
+if (entryForm) {
+  const previousFiles = { II: cases, III: evidence, IV: recordings }[trial];
+  entryForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const matchedFiles = Array.from(entryForm.querySelectorAll('input'), (field) => {
+      const response = normalizeTitle(field.value);
+      return previousFiles.find((file) => file.titles.some((title) => normalizeTitle(title) === response));
+    });
+    if (matchedFiles.every(Boolean) && new Set(matchedFiles).size === previousFiles.length) {
+      showScreen('intro', 1);
+      return;
+    }
+    byId('entry-feedback').textContent = 'Acceso denegado. Comprueba los tres títulos y vuelve a intentarlo.';
+  });
+}
 byId('accept').addEventListener('click', () => showScreen('mission', 2));
 byId('open-cases').addEventListener('click', showCase);
 
@@ -162,6 +213,7 @@ form.addEventListener('submit', (event) => {
   const file = activeFiles[caseIndex];
   const response = normalizeTitle(answer.value);
   solved = file.titles.some((title) => normalizeTitle(title) === response);
+  if (finale) finale.validate(solved, caseIndex, activeFiles.length);
   if (!solved) {
     feedback.className = 'feedback error';
     feedback.textContent = file.partialTitle && normalizeTitle(file.partialTitle) === response
@@ -206,7 +258,7 @@ advance.addEventListener('click', () => {
 
 function downloadFiles(files, trial, filename) {
   const entries = files.map((file) => (
-    'Expediente ' + file.number + ' — ' + file.titles[0] + '\r\n' + file.description
+    'Expediente ' + file.number + ' — ' + file.titles[0] + '\r\n' + (file.description ?? file.symbols.join(' '))
   ));
   const content = ['PROTOCOLO SÖZE — PRUEBA ' + trial, ...entries].join('\r\n\r\n') + '\r\n';
   const url = URL.createObjectURL(new Blob(['\uFEFF', content], { type: 'text/plain;charset=utf-8' }));
