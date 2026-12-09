@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131210">
+  <meta name="description" content="La primera de cuatro pruebas de deducción cinematográfica.">
+  <title>PROTOCOLO SÖZE — La prueba de iniciación</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="identity"><span class="monogram" aria-hidden="true">S</span><div><strong>PROTOCOLO SÖZE</strong><small>LA PRUEBA DE INICIACIÓN</small></div></div>
+      <span class="security">ACCESO RESTRINGIDO</span>
+    </header>
+    <main class="stage">
+      <aside class="board" aria-hidden="true">
+        <span class="board-label">ARCHIVO CONFIDENCIAL</span>
+      </aside>
+      <div class="dossier">
+        <section class="screen current" id="intro" aria-labelledby="intro-title">
+          <p class="eyebrow">COMUNICACIÓN CONFIDENCIAL</p>
+          <h1 id="intro-title" tabindex="-1">Reclutamiento</h1>
+          <p class="subtitle">PRUEBA I — HISTORIAS SIN NOMBRE</p>
+          <div class="letter">
+            <p>Llevamos algún tiempo observándote.</p>
+            <p>Creemos que podrías tener las cualidades necesarias para formar parte de nuestra organización. Sin embargo, aquí la confianza no se concede: se gana.</p>
+            <p>Durante los próximos días serás sometida a cuatro pruebas. Cada una pondrá a prueba una habilidad diferente y te acercará a descubrir mi verdadera identidad.</p>
+            <p>Si consigues descubrir quién soy, habrás demostrado que estás a la altura.</p>
+            <p>Si fracasas, esta conversación nunca habrá existido.</p>
+            <p>Buena suerte.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <button type="button" id="accept">Aceptar el desafío</button>
+        </section>
+        <section class="screen" id="mission" hidden aria-labelledby="mission-title">
+          <p class="eyebrow">PRUEBA I — HISTORIAS SIN NOMBRE</p>
+          <h1 id="mission-title" tabindex="-1">Tu primera misión</h1>
+          <div class="letter">
+            <p>Te daremos tres expedientes cinematográficos. Sus títulos han sido eliminados y únicamente conservamos una descripción de los acontecimientos.</p>
+            <p>Tu misión consiste en identificar las tres películas.</p>
+            <p>Cada respuesta correcta te permitirá recuperar un expediente clasificado. Conserva toda la información que obtengas, incluso aquella que parezca insignificante.</p>
+            <p>Nada está aquí por casualidad.</p>
+          </div>
+          <button type="button" id="open-cases">Acceder a los expedientes</button>
+        </section>
+        <section class="screen" id="case" hidden aria-labelledby="case-title">
+          <p class="eyebrow" id="case-order"></p>
+          <h1 id="case-title" tabindex="-1"></h1>
+          <blockquote id="case-description"></blockquote>
+          <form id="answer-form">
+            <label for="answer" id="answer-label">¿Cuál es el título de la película?</label>
+            <input id="answer" type="text" autocomplete="off" spellcheck="false" required aria-describedby="feedback">
+            <p class="feedback" id="feedback" role="status"></p>
+            <button type="submit" id="verify">Verificar identificación</button>
+            <button type="button" id="advance" hidden></button>
+          </form>
+        </section>
+        <section class="screen" id="evaluation" hidden aria-labelledby="evaluation-title">
+          <p class="eyebrow">EVALUACIÓN DEL CANDIDATO</p>
+          <h1 id="evaluation-title" tabindex="-1">Primera prueba superada</h1>
+          <ul class="folders" id="recovered"></ul>
+          <div class="letter">
+            <p>Interesante. Quizás no nos hayamos equivocado contigo.</p>
+            <p>Has superado la primera prueba, pero todavía estás lejos de conocer la verdad.</p>
+            <p>Conserva los tres expedientes que has recuperado.</p>
+            <p>Pronto recibirás nuevas instrucciones.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <p class="stamp">Candidato en evaluación</p>
+          <div class="trial-progress"><progress value="1" max="4" aria-label="Pruebas completadas"></progress><span>1 de 4 pruebas completadas</span></div>
+          <div class="actions">
+            <button type="button" id="download-cases">Descargar expedientes (TXT)</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><span id="trial-name">HISTORIAS SIN NOMBRE</span><span id="step">01 / 06</span></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131210">
+  <meta name="description" content="La segunda prueba de Protocolo Söze. Identifica el origen de tres evidencias fotográficas.">
+  <title>PROTOCOLO SÖZE — Prueba II: Evidencia visual</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body data-trial="II">
+  <div class="shell">
+    <header class="masthead">
+      <div class="identity"><span class="monogram" aria-hidden="true">S</span><div><strong>PROTOCOLO SÖZE</strong><small>LA PRUEBA DE INICIACIÓN</small></div></div>
+      <span class="security">ACCESO RESTRINGIDO</span>
+    </header>
+    <main class="stage">
+      <aside class="board" aria-hidden="true">
+        <span class="board-label">ARCHIVO CONFIDENCIAL</span>
+      </aside>
+      <figure class="evidence-print" id="evidence-print" hidden>
+        <img id="evidence-image" alt="">
+        <figcaption><strong id="evidence-label"></strong><span>CONFIDENCIAL</span></figcaption>
+      </figure>
+      <div class="dossier">
+        <section class="screen current" id="intro" aria-labelledby="intro-title">
+          <p class="eyebrow">COMUNICACIÓN CONFIDENCIAL · CANDIDATO 001</p>
+          <h1 id="intro-title" tabindex="-1">Reclutamiento</h1>
+          <p class="subtitle">PRUEBA II — EVIDENCIA VISUAL</p>
+          <div class="letter">
+            <p>Has demostrado que sabes interpretar una historia. Ahora veremos si sabes observar.</p>
+            <p>En nuestra organización, los detalles que otros ignoran suelen ser los que determinan quién sobrevive y quién desaparece.</p>
+            <p>Una mirada, un objeto fuera de lugar, una sombra en el fondo. Cualquier elemento puede revelar información que otros preferirían mantener oculta.</p>
+            <p>Hemos recuperado tres evidencias fotográficas. Necesitamos que identifiques su origen.</p>
+            <p>No nos decepciones.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <div class="trial-progress"><progress value="1" max="4" aria-label="Pruebas completadas"></progress><span>1 de 4 pruebas completadas</span></div>
+          <button type="button" id="accept">Aceptar la misión</button>
+        </section>
+        <section class="screen" id="mission" hidden aria-labelledby="mission-title">
+          <p class="eyebrow">PRUEBA II — EVIDENCIA VISUAL</p>
+          <h1 id="mission-title" tabindex="-1">Análisis de evidencias</h1>
+          <div class="letter">
+            <p>Ante ti se encuentran tres fotografías cuyo origen ha sido eliminado de nuestros registros.</p>
+            <p>Tu misión consiste en identificar la película a la que pertenece cada imagen.</p>
+            <p>Puedes solicitar información adicional si lo consideras necesario, aunque preferiríamos que confiaras en tus propias capacidades.</p>
+            <p>Cada identificación correcta desbloqueará un expediente clasificado.</p>
+            <p>Recuerda: observar no es lo mismo que mirar.</p>
+          </div>
+          <button type="button" id="open-cases">Ingresar a la sala de evidencias</button>
+        </section>
+        <section class="screen" id="case" hidden aria-labelledby="case-title">
+          <p class="eyebrow" id="case-order"></p>
+          <h1 id="case-title" tabindex="-1"></h1>
+          <details id="evidence-hint">
+            <summary>Solicitar información adicional</summary>
+            <p id="hint-text"></p>
+          </details>
+          <form id="answer-form">
+            <label for="answer" id="answer-label">¿A qué película pertenece esta evidencia?</label>
+            <input id="answer" type="text" autocomplete="off" spellcheck="false" required aria-describedby="feedback">
+            <p class="feedback" id="feedback" role="status"></p>
+            <button type="submit" id="verify">Verificar identificación</button>
+            <button type="button" id="advance" hidden></button>
+          </form>
+        </section>
+        <section class="screen" id="evaluation" hidden aria-labelledby="evaluation-title">
+          <p class="eyebrow">EVALUACIÓN DEL CANDIDATO · CANDIDATO 001</p>
+          <h1 id="evaluation-title" tabindex="-1">Segunda prueba superada</h1>
+          <ul class="folders" id="recovered"></ul>
+          <div class="letter">
+            <p>Empiezo a comprender por qué llamaste nuestra atención.</p>
+            <p>Has demostrado que sabes interpretar lo que ves, una cualidad que escasea incluso entre los miembros de nuestra organización.</p>
+            <p>Ya tienes seis expedientes en tu poder. Quizás hayas comenzado a preguntarte qué relación existe entre ellos.</p>
+            <p>Paciencia. Las respuestas llegarán cuando estés preparado para comprenderlas.</p>
+            <p>En nuestra próxima comunicación evaluaremos otra de tus capacidades.</p>
+            <p>Hasta entonces, conserva las evidencias.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <p class="stamp">Candidato prometedor</p>
+          <div class="trial-progress"><progress value="2" max="4" aria-label="Pruebas completadas"></progress><span>2 de 4 pruebas completadas · 50 %</span></div>
+          <div class="actions">
+            <button type="button" id="download-cases">Descargar expedientes (TXT)</button>
+          </div>
+          <p class="connection">CONEXIÓN TERMINADA — A LA ESPERA DE NUEVAS INSTRUCCIONES</p>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><span>EVIDENCIA VISUAL</span><span id="step">01 / 06</span></footer>
+  </div>
+</body>
+</html>

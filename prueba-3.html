@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131210">
+  <meta name="description" content="La tercera prueba de Protocolo Söze. Identifica el origen de tres grabaciones.">
+  <title>PROTOCOLO SÖZE — Prueba III: Testigos sin rostro</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="recorder.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-trial="III">
+  <div class="shell">
+    <header class="masthead">
+      <div class="identity"><span class="monogram" aria-hidden="true">S</span><div><strong>PROTOCOLO SÖZE</strong><small>LA PRUEBA DE INICIACIÓN</small></div></div>
+      <span class="security">ACCESO RESTRINGIDO</span>
+    </header>
+    <main class="stage">
+      <aside class="board" aria-hidden="true">
+        <span class="board-label">ARCHIVO CONFIDENCIAL</span>
+      </aside>
+      <div id="recorder" class="recorder" hidden>
+        <div class="recorder-header"><strong id="recording-label"></strong><span>ORIGEN DESCONOCIDO</span></div>
+        <audio id="recording-audio" preload="metadata"></audio>
+        <div class="waveform" id="waveform" aria-hidden="true"></div>
+        <div class="recording-position">
+          <span id="elapsed">0:00</span>
+          <input id="recording-seek" type="range" min="0" max="0" step="0.01" value="0" aria-label="Posición de reproducción" disabled>
+          <span id="duration">0:00</span>
+        </div>
+        <div class="recording-buttons">
+          <button type="button" id="play-recording">Reproducir</button>
+          <button type="button" id="reset-recording" disabled>Reiniciar</button>
+        </div>
+        <label class="recording-volume" for="recording-volume">Volumen
+          <input id="recording-volume" type="range" min="0" max="1" step="0.05" value="1">
+        </label>
+        <p class="recording-status" id="recording-status" role="status" hidden></p>
+      </div>
+      <div class="dossier">
+        <section class="screen current" id="intro" aria-labelledby="intro-title">
+          <p class="eyebrow">COMUNICACIÓN INTERCEPTADA · CANDIDATO 001</p>
+          <h1 id="intro-title" tabindex="-1">Reclutamiento</h1>
+          <p class="subtitle">PRUEBA III — TESTIGOS SIN ROSTRO</p>
+          <div class="letter">
+            <p>Has demostrado que sabes deducir y observar.</p>
+            <p>Pero existe una habilidad que separa a los verdaderamente excepcionales del resto: saber escuchar.</p>
+            <p>Las personas revelan más de lo que creen cuando hablan. Una palabra, una pausa, una frase aparentemente insignificante pueden contener toda la información que necesitamos.</p>
+            <p>Nuestra organización ha recuperado tres grabaciones. Desconocemos su procedencia y necesitamos que las identifiques.</p>
+            <p>No tendrás rostros. No tendrás imágenes. Solo voces.</p>
+            <p>Veamos qué eres capaz de descubrir.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <div class="trial-progress"><progress value="2" max="4" aria-label="Pruebas completadas"></progress><span>2 de 4 pruebas completadas · 50 %</span></div>
+          <button type="button" id="accept">Establecer conexión</button>
+        </section>
+        <section class="screen" id="mission" hidden aria-labelledby="mission-title">
+          <p class="eyebrow">PRUEBA III — TESTIGOS SIN ROSTRO</p>
+          <h1 id="mission-title" tabindex="-1">Unidad de escucha</h1>
+          <div class="letter">
+            <p>Hemos aislado tres fragmentos de audio procedentes de nuestros archivos.</p>
+            <p>Tu misión consiste en escuchar cada grabación e identificar la película de la que fue extraída.</p>
+            <p>Puedes reproducir las grabaciones tantas veces como consideres necesario.</p>
+            <p>Cada identificación correcta desbloqueará un nuevo expediente.</p>
+            <p>Escucha con atención. Las voces también dejan huellas.</p>
+          </div>
+          <button type="button" id="open-cases">Acceder a las grabaciones</button>
+        </section>
+        <section class="screen" id="case" hidden aria-labelledby="case-title">
+          <p class="eyebrow" id="case-order"></p>
+          <h1 id="case-title" tabindex="-1"></h1>
+          <form id="answer-form">
+            <label for="answer">¿De qué película procede esta grabación?</label>
+            <input id="answer" type="text" autocomplete="off" spellcheck="false" required aria-describedby="feedback">
+            <p class="feedback" id="feedback" role="status"></p>
+            <button type="submit" id="verify">Verificar identificación</button>
+            <button type="button" id="advance" hidden></button>
+          </form>
+        </section>
+        <section class="screen" id="evaluation" hidden aria-labelledby="evaluation-title">
+          <p class="eyebrow">EVALUACIÓN DEL CANDIDATO · CANDIDATO 001</p>
+          <h1 id="evaluation-title" tabindex="-1">Tercera prueba superada</h1>
+          <ul class="folders" id="recovered"></ul>
+          <div class="letter">
+            <p>Debo admitir que has superado nuestras expectativas.</p>
+            <p>No muchos llegan hasta este punto.</p>
+            <p>Has demostrado capacidad de deducción, observación y memoria. Tres cualidades indispensables para cualquiera que aspire a formar parte de nuestra organización.</p>
+            <p>Ahora tienes nueve expedientes en tu poder. Nueve fragmentos de una verdad que todavía no comprendes.</p>
+            <p>Solo queda una prueba.</p>
+            <p>Pero superar las pruebas nunca fue el verdadero objetivo. Lo descubrirás muy pronto.</p>
+            <p>Conserva todo lo que has obtenido. Incluso aquello que hasta ahora te haya parecido irrelevante.</p>
+            <p>Estamos cerca.</p>
+            <p class="signature">— Keyser Söze</p>
+          </div>
+          <p class="stamp">Candidato preseleccionado</p>
+          <div class="trial-progress"><progress value="3" max="4" aria-label="Pruebas completadas"></progress><span>3 de 4 pruebas completadas · 75 %</span></div>
+          <div class="actions"><button type="button" id="download-cases">Descargar expedientes (TXT)</button></div>
+          <p class="connection">TRANSMISIÓN FINALIZADA — ÚLTIMA COMUNICACIÓN PENDIENTE</p>
+        </section>
+      </div>
+    </main>
+    <footer class="footer"><span>TESTIGOS SIN ROSTRO</span><span id="step">01 / 06</span></footer>
+  </div>
+</body>
+</html>
